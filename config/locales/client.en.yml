@@ -7,3 +7,13 @@ en:
       unhandle:
         title: "Unhandle"
         help: "Mark topic as unhandled"
+      states:
+        unhandled:
+          title: "Unhandled"
+          help: "This topic needs attention from staff."
+        handled:
+          title: "Handled"
+          help: "A new reply from a non-staff member changes this topic back to Unhandled."
+        resolved:
+          title: "Resolved"
+          help: "New replies won’t reopen this topic. You’ll switch to Tracking so replies appear as unread. If you’re Watching, that won’t change."

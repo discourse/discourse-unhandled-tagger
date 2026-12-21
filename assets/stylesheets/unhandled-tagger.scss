@@ -1,0 +1,35 @@
+.topic-footer-main-buttons {
+  .handle,
+  .unhandle,
+  .unhandled-tagger-trigger {
+    align-self: flex-start;
+  }
+}
+
+.btn.unhandled-tagger-trigger,
+.unhandled-tagger__menu .btn {
+  .d-icon.d-icon-circle-exclamation {
+    color: var(--danger);
+  }
+
+  .d-icon.d-icon-circle-check {
+    color: var(--success);
+  }
+
+  .d-icon.d-icon-shield {
+    color: var(--tertiary);
+  }
+}
+
+.unhandled-tagger__menu {
+  max-width: 25rem;
+
+  .btn.-selected {
+    background: var(--tertiary-low);
+  }
+
+  .notifications-tracking-btn__description {
+    color: var(--primary-high);
+    margin-top: 0.2em;
+  }
+}

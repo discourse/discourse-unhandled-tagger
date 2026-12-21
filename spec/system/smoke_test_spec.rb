@@ -36,6 +36,30 @@ describe "DiscourseUnhandledTagger | smoke test" do
       expect(unhandled_tagger_page).to be_unhandled
     end
 
+    it "lets staff resolve, track and reopen a topic from the state menu" do
+      SiteSetting.unhandled_tagger_resolved_enabled = true
+      topic_page.visit_topic(topic)
+      expect(unhandled_tagger_page).to have_state(:unhandled)
+
+      unhandled_tagger_page.choose_state(:resolved)
+      expect(unhandled_tagger_page).to have_state(:resolved)
+      expect(PageObjects::Components::TopicView.new).to have_tracking_status("tracking")
+      page.refresh
+      expect(unhandled_tagger_page).to have_state(:resolved)
+
+      unhandled_tagger_page.choose_state(:handled)
+      expect(unhandled_tagger_page).to have_state(:handled)
+      unhandled_tagger_page.choose_state(:unhandled)
+      expect(unhandled_tagger_page).to have_state(:unhandled)
+    end
+
+    it "lets staff resolve a topic on mobile", mobile: true do
+      SiteSetting.unhandled_tagger_resolved_enabled = true
+      topic_page.visit_topic(topic)
+      unhandled_tagger_page.choose_state(:resolved)
+      expect(page).to have_css(".unhandled-tagger-trigger[data-state='resolved']")
+    end
+
     context "when tagging is disabled" do
       before { SiteSetting.tagging_enabled = false }
 
@@ -47,7 +71,7 @@ describe "DiscourseUnhandledTagger | smoke test" do
     end
 
     context "when unhandled tag is undefined" do
-      before { SiteSetting.unhandled_tag = nil }
+      before { SiteSetting.unhandled_tag = "" }
 
       it "doesn’t show the button" do
         topic_page.visit_topic(post.topic)
@@ -58,6 +82,8 @@ describe "DiscourseUnhandledTagger | smoke test" do
 
     context "when current user is not staff" do
       fab!(:current_user, :user)
+
+      before { SiteSetting.unhandled_tagger_resolved_enabled = true }
 
       it "doesn’t show the button" do
         topic_page.visit_topic(post.topic)

@@ -6,3 +6,6 @@ plugins:
   verbose_discourse_unhandled_tagger_logging:
     default: false
     hidden: true
+  unhandled_tagger_resolved_enabled:
+    default: false
+    client: true

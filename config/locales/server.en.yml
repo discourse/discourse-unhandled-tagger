@@ -1,0 +1,3 @@
+en:
+  site_settings:
+    unhandled_tagger_resolved_enabled: "Allow staff to resolve topics so replies do not add the unhandled tag again. Restrict the unhandled tag to staff in the tag group settings."
